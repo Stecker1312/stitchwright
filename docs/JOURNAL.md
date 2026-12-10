@@ -894,3 +894,11 @@ eine Kopie unabhängig bearbeitet wird.
   Linien; `npm run check` mit 169 Tests grün.
 - Chromium im Dunkelmodus: acht Maschen werden im Canvas und im SVG zu
   5 + 3; Maschenzahlen lassen sich per Tastatur aus- und wieder einschalten.
+
+## 2026-12-10 – 0.6.9-alpha.1: Auch kurze Hilfslinien trennen die Zählung
+
+- Eine Linie startet die Zählung nur in den Reihen neu, die sie tatsächlich
+  durchläuft. Im Editor und SVG mit vier Reihen geprüft: 8 / 5 + 3 / 5 + 3 / 8.
+- `npm test` und `npm run check`: jeweils 169 Tests grün. Lokal auch offline
+  mit Service-Worker-Cache v0.6.9 geprüft.
+- [GitHub-Release v0.6.9-alpha.1](https://github.com/Stecker1312/stitchwright/releases/tag/v0.6.9-alpha.1).

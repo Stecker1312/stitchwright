@@ -25,6 +25,7 @@
 
 ## Erledigt
 
+- 0.6.9-alpha.1 (2026-12-10): Hilfslinien trennen die Zählung in ihren Reihen
 - 0.6.8-alpha.1 veröffentlicht (2026-12-10): vollständige Charts duplizieren
 - 0.6.7-alpha.1 veröffentlicht (2026-11-22): Reihennummern an der Startseite,
   Abnahmen in voller Maschenbreite
