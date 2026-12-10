@@ -885,3 +885,12 @@ eine Kopie unabhängig bearbeitet wird.
   Chromium geprüft. Lokal zusätzlich Start und Duplizieren ohne Netzwerk
   mit Service-Worker-Cache v0.6.8 geprüft.
 - `npm test` und `npm run check`: jeweils 167 Tests grün.
+
+## 2026-12-10 – Maschenzahlen an durchgehenden Hilfslinien neu zählen
+
+- Hilfslinien über die gesamte Charthöhe unterteilen Folgen gleicher
+  Maschen. Auch Reihen ohne weitere Symbole werden an diesen Linien gezählt.
+- Zwei Regressionstests für mehrere durchgehende Linien und für kurze
+  Linien; `npm run check` mit 169 Tests grün.
+- Chromium im Dunkelmodus: acht Maschen werden im Canvas und im SVG zu
+  5 + 3; Maschenzahlen lassen sich per Tastatur aus- und wieder einschalten.

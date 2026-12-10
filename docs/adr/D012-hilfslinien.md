@@ -44,6 +44,10 @@ Zeilenbereich:
 - Die Linien werden im Canvas und im SVG-Export oberhalb der Maschen gezeichnet,
   damit Zopf- und Symbolstriche sie nicht verdecken. Sie sind keine
   Strickbedeutung und werden nicht kopiert, wenn ein Zellbereich kopiert wird.
+- Bei eingeblendeten Maschenzahlen beginnt an jeder Hilfslinie über die
+  ganze Charthöhe ein neuer Zählabschnitt, auch in Reihen ohne andere Symbole.
+  Die Linie selbst verbraucht keine Masche; kürzere Linien trennen die Zählung
+  nicht.
 
 Das Feld ist additiv und optional. Dateien ohne `guides` bleiben gültig;
 ältere Leser ignorieren das Feld. Die Schemaversion bleibt

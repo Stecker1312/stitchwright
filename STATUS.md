@@ -70,7 +70,8 @@
   Klick auf die Gruppe wählt weiterhin die Gruppe. Kopieren/Einfügen per
   Ctrl+C/Ctrl+V nimmt Farben und Gruppen mit
 - Optionale Maschenzahlen markieren den Anfang jeder Folge gleicher Maschen;
-  im Panel schaltbar, im SVG-Export und Druck enthalten
+  im Panel schaltbar, im SVG-Export und Druck enthalten. Hilfslinien über die
+  ganze Höhe starten die Zählung neu (lokal umgesetzt).
 - Wende ist als Hilfszeichen wieder in der Palette: verkürzte Reihen an
   Fersen, Halsausschnitten und formgestrickten Teilen lassen sich damit
   markieren. Abketten und Anschlagen bleiben ausgeblendet; alte Charts mit
@@ -83,7 +84,7 @@
 - Englisch (britisch) als Standardsprache in Oberfläche, Startseite,
   Validierungsmeldungen, CLI, Manifest und README; Beispiel-Charts englisch
 - PWA mit Service Worker, offline getestet
-- 167 Node-Tests grün; Browserprüfung mit Chromium/Playwright
+- 169 Node-Tests grün; Browserprüfung mit Chromium/Playwright
 - Englische Projektseite `about.html` mit Browser-first-Schnellstart, Preisvergleich, Clear-Symbolpack und Planned-Liste
 - Englischer Screenshot, Version 0.6.8 (aktueller Editor)
 - Audit-Pakete A, B und C umgesetzt: Dokument-/Speichersicherheit, valide

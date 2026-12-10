@@ -5,6 +5,7 @@
  * colour. Runs are read in knitting order (right to left) and labelled at
  * their first stitch, which is the rightmost cell of the run. Groups break a
  * run: a cable or a decrease is one object, not a number of equal stitches.
+ * Full-height guide lines also break runs, without taking up a stitch.
  *
  * The function is deliberately pure and independent of the renderer so the
  * canvas, the SVG export and the tests all use the same definition.
@@ -17,6 +18,13 @@ import { groupSpan, visibleRows } from "./chart.js";
  * longer than one stitch, in chart coordinates (row 1 bottom, col 1 left).
  */
 export function stitchCountRuns(chart, { rows = visibleRows(chart) } = {}) {
+  const guideBoundaries = new Set();
+  for (const guide of chart.guides || []) {
+    if (guide.fromRow === 1 && guide.toRow === chart.height) {
+      guideBoundaries.add(guide.boundary);
+    }
+  }
+
   const groupsByRow = new Map();
   for (const group of chart.groups) {
     const span = groupSpan(chart, group);
@@ -30,9 +38,8 @@ export function stitchCountRuns(chart, { rows = visibleRows(chart) } = {}) {
 
   const labels = [];
   for (const row of rows) {
-    // A completely empty row has no symbol to count after. Leaving it out
-    // keeps the option quiet on rest rows and on an empty chart.
-    const hasContent = chart.rows[row - 1].some((cell, index) => (
+    // An empty row only needs counts when a full-height guide divides it.
+    const hasContent = guideBoundaries.size > 0 || chart.rows[row - 1].some((cell, index) => (
       cell !== null || chart.colors[row - 1][index] !== null
     )) || (groupsByRow.get(row)?.length || 0) > 0;
     if (!hasContent) continue;
@@ -62,7 +69,8 @@ export function stitchCountRuns(chart, { rows = visibleRows(chart) } = {}) {
       const nextKey = groupId
         ? `g:${groupId}`
         : `s:${cell ?? ""}|c:${color ?? ""}`;
-      if (nextKey !== key) {
+      // The guide at boundary N lies between picture columns N and N + 1.
+      if (nextKey !== key || guideBoundaries.has(col)) {
         flush();
         key = nextKey;
         group = Boolean(groupId);

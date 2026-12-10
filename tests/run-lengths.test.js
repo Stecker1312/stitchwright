@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { addGroup, createChart, paintCell, setColor } from "../src/core/chart.js";
+import { addGroup, addGuide, createChart, paintCell, setColor } from "../src/core/chart.js";
 import { stitchCountRuns } from "../src/core/run-lengths.js";
 
 test("runs are read right to left and labelled at the first stitch", () => {
@@ -77,6 +77,30 @@ test("hidden rows are skipped unless explicitly asked for", () => {
 test("a completely empty row is not labelled", () => {
   const chart = createChart({ width: 4, height: 1 });
   assert.deepEqual(stitchCountRuns(chart), []);
+});
+
+test("full-height guides restart the count even on otherwise empty rows", () => {
+  const chart = createChart({ width: 9, height: 2 });
+  addGuide(chart, { boundary: 3, fromRow: 1, toRow: 2 });
+  addGuide(chart, { boundary: 7, fromRow: 1, toRow: 2 });
+  paintCell(chart, 2, 5, "p", null);
+  assert.deepEqual(stitchCountRuns(chart), [
+    { row: 1, col: 9, count: 2 },
+    { row: 1, col: 7, count: 4 },
+    { row: 1, col: 3, count: 3 },
+    { row: 2, col: 9, count: 2 },
+    { row: 2, col: 7, count: 2 },
+    { row: 2, col: 3, count: 3 }
+  ]);
+});
+
+test("a partial guide does not restart the count even when only its row is rendered", () => {
+  const chart = createChart({ width: 8, height: 3 });
+  paintCell(chart, 1, 8, "p", null);
+  addGuide(chart, { boundary: 4, fromRow: 1, toRow: 1 });
+  assert.deepEqual(stitchCountRuns(chart, { rows: [1] }), [
+    { row: 1, col: 7, count: 7 }
+  ]);
 });
 
 test("a colour-only row still counts as content", () => {
