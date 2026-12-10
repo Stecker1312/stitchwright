@@ -1,7 +1,7 @@
 # Status
 
 - Stand: 2026-12-10
-- Version: **0.6.8-alpha.1** (vorzeigbar)
+- Version: **0.6.9-alpha.1** (vorzeigbar)
 - Phase: Öffentliche Vorabversion (Alpha)
 - Sichtbarkeit: öffentlich, GitHub Pages:
   <https://stecker1312.github.io/stitchwright/>
@@ -70,8 +70,8 @@
   Klick auf die Gruppe wählt weiterhin die Gruppe. Kopieren/Einfügen per
   Ctrl+C/Ctrl+V nimmt Farben und Gruppen mit
 - Optionale Maschenzahlen markieren den Anfang jeder Folge gleicher Maschen;
-  im Panel schaltbar, im SVG-Export und Druck enthalten. Hilfslinien über die
-  ganze Höhe starten die Zählung neu (lokal umgesetzt).
+  im Panel schaltbar, im SVG-Export und Druck enthalten. Hilfslinien starten
+  die Zählung in jeder Reihe neu, durch die sie laufen.
 - Wende ist als Hilfszeichen wieder in der Palette: verkürzte Reihen an
   Fersen, Halsausschnitten und formgestrickten Teilen lassen sich damit
   markieren. Abketten und Anschlagen bleiben ausgeblendet; alte Charts mit
@@ -86,7 +86,7 @@
 - PWA mit Service Worker, offline getestet
 - 169 Node-Tests grün; Browserprüfung mit Chromium/Playwright
 - Englische Projektseite `about.html` mit Browser-first-Schnellstart, Preisvergleich, Clear-Symbolpack und Planned-Liste
-- Englischer Screenshot, Version 0.6.8 (aktueller Editor)
+- Englischer Screenshot, Version 0.6.8
 - Audit-Pakete A, B und C umgesetzt: Dokument-/Speichersicherheit, valide
   UI-Kommandos, Rohvalidierung, sichere Symbol-Lookups und CLI-Vertrag;
   zentrale Teile von D, E und F folgen mit den verbleibenden P2-Punkten

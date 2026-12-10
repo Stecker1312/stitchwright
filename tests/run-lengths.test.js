@@ -94,12 +94,18 @@ test("full-height guides restart the count even on otherwise empty rows", () => 
   ]);
 });
 
-test("a partial guide does not restart the count even when only its row is rendered", () => {
-  const chart = createChart({ width: 8, height: 3 });
-  paintCell(chart, 1, 8, "p", null);
-  addGuide(chart, { boundary: 4, fromRow: 1, toRow: 1 });
-  assert.deepEqual(stitchCountRuns(chart, { rows: [1] }), [
-    { row: 1, col: 7, count: 7 }
+test("a partial guide restarts the count only within its inclusive row range", () => {
+  const chart = createChart({ width: 9, height: 5 });
+  paintCell(chart, 1, 9, "p", null);
+  paintCell(chart, 5, 9, "p", null);
+  addGuide(chart, { boundary: 3, fromRow: 2, toRow: 4 });
+  assert.deepEqual(stitchCountRuns(chart, { rows: [1, 2, 4, 5] }), [
+    { row: 1, col: 8, count: 8 },
+    { row: 2, col: 9, count: 6 },
+    { row: 2, col: 3, count: 3 },
+    { row: 4, col: 9, count: 6 },
+    { row: 4, col: 3, count: 3 },
+    { row: 5, col: 8, count: 8 }
   ]);
 });
 

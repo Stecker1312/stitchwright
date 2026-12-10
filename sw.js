@@ -8,7 +8,7 @@
  */
 
 const CACHE_PREFIX = "stitchwright-";
-const CACHE = `${CACHE_PREFIX}v0.6.8`;
+const CACHE = `${CACHE_PREFIX}v0.6.9`;
 
 // A failed core asset means the app cannot start. Installation must fail and
 // leave the previous cache in place.

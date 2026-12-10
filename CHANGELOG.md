@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.9-alpha.1 – 10 December 2026
+
+- With stitch counts enabled, guide lines restart the count in each row they
+  cross. This applies to both full-height and shorter lines in the editor,
+  SVG export and print. The guide itself does not count as a stitch.
+
 ## 0.6.8-alpha.1 – 10 December 2026
 
 - **Duplicate chart** opens and saves a complete, independently editable

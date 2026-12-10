@@ -5,7 +5,7 @@
  * colour. Runs are read in knitting order (right to left) and labelled at
  * their first stitch, which is the rightmost cell of the run. Groups break a
  * run: a cable or a decrease is one object, not a number of equal stitches.
- * Full-height guide lines also break runs, without taking up a stitch.
+ * Guide lines break runs in the rows they cross, without taking up a stitch.
  *
  * The function is deliberately pure and independent of the renderer so the
  * canvas, the SVG export and the tests all use the same definition.
@@ -18,13 +18,7 @@ import { groupSpan, visibleRows } from "./chart.js";
  * longer than one stitch, in chart coordinates (row 1 bottom, col 1 left).
  */
 export function stitchCountRuns(chart, { rows = visibleRows(chart) } = {}) {
-  const guideBoundaries = new Set();
-  for (const guide of chart.guides || []) {
-    if (guide.fromRow === 1 && guide.toRow === chart.height) {
-      guideBoundaries.add(guide.boundary);
-    }
-  }
-
+  const guides = chart.guides || [];
   const groupsByRow = new Map();
   for (const group of chart.groups) {
     const span = groupSpan(chart, group);
@@ -38,7 +32,14 @@ export function stitchCountRuns(chart, { rows = visibleRows(chart) } = {}) {
 
   const labels = [];
   for (const row of rows) {
-    // An empty row only needs counts when a full-height guide divides it.
+    const guideBoundaries = new Set();
+    for (const guide of guides) {
+      if (guide.fromRow <= row && row <= guide.toRow) {
+        guideBoundaries.add(guide.boundary);
+      }
+    }
+
+    // An empty row only needs counts when a guide divides it.
     const hasContent = guideBoundaries.size > 0 || chart.rows[row - 1].some((cell, index) => (
       cell !== null || chart.colors[row - 1][index] !== null
     )) || (groupsByRow.get(row)?.length || 0) > 0;
