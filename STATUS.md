@@ -1,7 +1,7 @@
 # Status
 
 - Stand: 2026-12-10
-- Version: **0.6.7-alpha.1**
+- Version: **0.6.8-alpha.1** (vorzeigbar)
 - Phase: Öffentliche Vorabversion (Alpha)
 - Sichtbarkeit: öffentlich, GitHub Pages:
   <https://stecker1312.github.io/stitchwright/>
@@ -84,7 +84,7 @@
 - PWA mit Service Worker, offline getestet
 - 167 Node-Tests grün; Browserprüfung mit Chromium/Playwright
 - Englische Projektseite `about.html` mit Browser-first-Schnellstart, Preisvergleich, Clear-Symbolpack und Planned-Liste
-- Englischer Screenshot, Version 0.6.7 (aktueller Editor)
+- Englischer Screenshot, Version 0.6.8 (aktueller Editor)
 - Audit-Pakete A, B und C umgesetzt: Dokument-/Speichersicherheit, valide
   UI-Kommandos, Rohvalidierung, sichere Symbol-Lookups und CLI-Vertrag;
   zentrale Teile von D, E und F folgen mit den verbleibenden P2-Punkten

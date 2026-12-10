@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.8-alpha.1 – 10 December 2026
+
+- **Duplicate chart** opens and saves a complete, independently editable
+  local copy. Unsaved edits are kept in the original as well. Both charts
+  are available under **Open**.
+
 ## 0.6.7-alpha.1 – 22 November 2026
 
 Row numbers sit where the row starts; decreases use their full width.

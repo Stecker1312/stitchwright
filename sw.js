@@ -8,7 +8,7 @@
  */
 
 const CACHE_PREFIX = "stitchwright-";
-const CACHE = `${CACHE_PREFIX}v0.6.7`;
+const CACHE = `${CACHE_PREFIX}v0.6.8`;
 
 // A failed core asset means the app cannot start. Installation must fail and
 // leave the previous cache in place.
@@ -41,6 +41,7 @@ const REQUIRED = [
   "src/ui/inspector.js",
   "src/ui/palette.js",
   "src/ui/persistence.js",
+  "src/ui/save-coordinator.js",
   "src/ui/store.js",
   "src/locales/de.json",
   "src/locales/en.json",
