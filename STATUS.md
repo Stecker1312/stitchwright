@@ -1,6 +1,6 @@
 # Status
 
-- Stand: 2026-11-22
+- Stand: 2026-12-10
 - Version: **0.6.7-alpha.1**
 - Phase: Öffentliche Vorabversion (Alpha)
 - Sichtbarkeit: öffentlich, GitHub Pages:
@@ -39,6 +39,9 @@
 - Canvas-Editor: Raster, Pan/Zoom, Stifte, Radierer, Auswahl, Gruppen,
   Farben, Undo/Redo, Rückreihen-Umschalter, Runden, Rapport, Legende
 - Speichern/Laden in IndexedDB, JSON-Export, SVG/PNG, Druck
+- Das geöffnete Chart lässt sich über „Chart duplizieren“ vollständig als
+  neues lokales Chart speichern und direkt weiterbearbeiten. Original und
+  Kopie sind separat unter „Öffnen“ verfügbar.
 - Leer-Hinweis schließbar und persistent; Schnell-Buttons für Reihen/Spalten
 - Reihen- und Spaltennummern anklickbar; Papierkorb löscht die ausgewählte
   Reihe oder Spalte nach Bestätigung

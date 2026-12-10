@@ -862,3 +862,18 @@ Maschenbreite waren fertig; Release und GitHub Pages sollten live gehen.
 - Commit `7adc730`, Tag `v0.6.7-alpha.1`, Push und GitHub Release.
 - GitHub Pages gebaut; live geprüft: `APP_VERSION = "0.6.7-alpha.1"`, Cache
   `stitchwright-v0.6.7`, Screenshot-Hash stimmt mit dem Repository überein.
+
+## 2026-12-10 – Ganzes Chart duplizieren
+
+**Anlass:** Ein komplexes Chart soll als Original erhalten bleiben, während
+eine Kopie unabhängig bearbeitet wird.
+
+- „Chart duplizieren“ in der oberen Leiste speichert eine vollständige Kopie
+  mit neuer ID und dem Titelzusatz „(Kopie)“ und öffnet sie direkt. Ungespeicherte
+  Änderungen werden vorher auch im Original gespeichert.
+- Playwright mit Chromium 158, 390 px, Deutsch/Dunkelmodus: per Enter
+  dupliziert, vollständige Daten verglichen (inklusive Zöpfen, Farben,
+  Rapport, Markern und Hilfslinien), Kopie geändert, nach Neuladen geprüft
+  und Original separat wieder geöffnet. Bei erzwungener ID-Kollision blieb
+  das Original geöffnet und beide gespeicherten Charts unverändert.
+- `npm run check`: 167 Tests grün. Noch nicht veröffentlicht.

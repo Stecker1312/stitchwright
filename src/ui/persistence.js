@@ -74,8 +74,8 @@ function transaction(mode, callback) {
   }));
 }
 
-/** Save a chart snapshot. The chart id is the key. */
-export async function saveChart(chart) {
+/** Save a chart snapshot. With createOnly, an existing key aborts the write. */
+export async function saveChart(chart, { createOnly = false } = {}) {
   const wrapper = {
     id: chart.id,
     title: chart.title,
@@ -85,6 +85,7 @@ export async function saveChart(chart) {
     chart
   };
   await transaction("readwrite", (store) => {
+    if (createOnly) return store.add(wrapper);
     const request = store.get(chart.id);
     request.onsuccess = () => {
       const existing = request.result;

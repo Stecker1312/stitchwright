@@ -10,6 +10,7 @@
 import {
   addGroup,
   clearGuides,
+  cloneChart,
   columnToStitch,
   copySelection,
   createChart,
@@ -124,8 +125,7 @@ async function init() {
     saveChart: storage.saveChart,
     isAutosaveEnabled: () => Boolean(settings.autosave),
     onSaved: ({ documentId, silent }) => {
-      writeLocal("stitchwright.lastChart", documentId);
-      tabChannel?.postMessage({ type: "saved", id: documentId, tabId: TAB_ID });
+      recordChartSaved(documentId);
       if (!silent) showToast(i18n.t("message.savedLocal"));
     },
     onError: (error, silent) => {
@@ -791,6 +791,7 @@ function setupTopbar() {
   $("btn-new").addEventListener("click", () => openNewDialog());
   $("btn-open").addEventListener("click", () => openOpenDialog());
   $("btn-save").addEventListener("click", () => saveLocal(false));
+  $("btn-duplicate").addEventListener("click", duplicateCurrentChart);
   $("btn-export").addEventListener("click", () => openExportDialog());
   $("btn-settings").addEventListener("click", () => openSettingsDialog());
   $("btn-help").addEventListener("click", () => openHelpDialog());
@@ -1599,6 +1600,49 @@ async function switchDocument(chart, { save = false, fit = true } = {}) {
   }
 }
 
+async function duplicateCurrentChart() {
+  if (documentSwitchInProgress) return;
+  documentSwitchInProgress = true;
+  const app = $("app");
+  app.inert = true;
+  try {
+    if (store.pending) store.commit();
+    saveCoordinator.cancel();
+    await saveCoordinator.wait();
+
+    // Keep unsaved work in the original as well, even with autosave off.
+    // A clean chart from a fresh start may not have been saved at all yet.
+    const source = store.chart;
+    if (store.dirty || !(await storage.loadChart(source.id))) {
+      if (!(await saveLocal(true))) {
+        showToast(i18n.t("error.duplicate"), "error");
+        return;
+      }
+    }
+
+    const copy = cloneChart(source);
+    const suffix = ` (${i18n.t("chart.copyName")})`;
+    const title = source.title || i18n.t("chart.untitled");
+    // Leave room for the suffix without splitting a surrogate pair.
+    copy.title = title.slice(0, 120 - suffix.length).replace(/[\uD800-\uDBFF]$/u, "").trimEnd() + suffix;
+    copy.id = storage.makeChartId(copy.title);
+    await storage.saveChart(copy, { createOnly: true });
+
+    activateChart(copy, { fit: false });
+    saveCoordinator.cancel();
+    store.markSaved();
+    recordChartSaved(copy.id);
+    showToast(i18n.t("message.chartDuplicated"));
+  } catch (error) {
+    console.warn(error);
+    showToast(i18n.t("error.duplicate"), "error");
+  } finally {
+    app.inert = false;
+    documentSwitchInProgress = false;
+    $("btn-duplicate").focus();
+  }
+}
+
 function activateChart(chart, { save = false, fit = true } = {}) {
   saveCoordinator?.cancel();
   emptyHintDismissed = true;
@@ -1756,6 +1800,11 @@ function setupDropZone() {
 async function saveLocal(silent = false) {
   if (!saveCoordinator) return false;
   return saveCoordinator.save({ silent });
+}
+
+function recordChartSaved(documentId) {
+  writeLocal("stitchwright.lastChart", documentId);
+  tabChannel?.postMessage({ type: "saved", id: documentId, tabId: TAB_ID });
 }
 
 function scheduleAutosave() {
@@ -2032,7 +2081,7 @@ function setupMedia() {
 
 function setupKeyboard() {
   window.addEventListener("keydown", (event) => {
-    if (event.defaultPrevented) return;
+    if (event.defaultPrevented || $("app").inert) return;
     const target = event.target;
     const canvas = $("chart-canvas");
     const interactive = target instanceof Element
