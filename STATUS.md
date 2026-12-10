@@ -25,6 +25,7 @@
 
 ## Erledigt
 
+- 0.6.8-alpha.1 veröffentlicht (2026-12-10): vollständige Charts duplizieren
 - 0.6.7-alpha.1 veröffentlicht (2026-11-22): Reihennummern an der Startseite,
   Abnahmen in voller Maschenbreite
 - 0.6.6-alpha.1 veröffentlicht (2026-11-22): Wende wieder in der Palette

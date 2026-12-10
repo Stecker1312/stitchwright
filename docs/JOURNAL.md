@@ -877,3 +877,11 @@ eine Kopie unabhängig bearbeitet wird.
   und Original separat wieder geöffnet. Bei erzwungener ID-Kollision blieb
   das Original geöffnet und beide gespeicherten Charts unverändert.
 - `npm run check`: 167 Tests grün. Noch nicht veröffentlicht.
+
+## 2026-12-10 – 0.6.8-alpha.1 veröffentlicht
+
+- Chart-Duplikation als [öffentliche Alpha](https://github.com/Stecker1312/stitchwright/releases/tag/v0.6.8-alpha.1) veröffentlicht.
+- GitHub Pages und CI erfolgreich; Duplizieren im veröffentlichten Editor mit
+  Chromium geprüft. Lokal zusätzlich Start und Duplizieren ohne Netzwerk
+  mit Service-Worker-Cache v0.6.8 geprüft.
+- `npm test` und `npm run check`: jeweils 167 Tests grün.
